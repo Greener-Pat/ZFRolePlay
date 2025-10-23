@@ -8,6 +8,7 @@ npm-debug.log
 # Docker
 *.env
 *.log
+note.txt
 
 # Build files
 dist/

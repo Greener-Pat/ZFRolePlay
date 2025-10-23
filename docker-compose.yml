@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  backend:
+    build: ./backend
+    container_name: roleplay_backend
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/db.sqlite:/app/db.sqlite  # 持久化 sqlite 文件（可选）
+      - ./backend/characters.json:/app/characters.json:ro
+    environment:
+      - API_KEY=sk-Tz0DyzK_3UXcEV7L6yCg7A
+
+  frontend:
+    build: ./frontend
+    container_name: roleplay_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
