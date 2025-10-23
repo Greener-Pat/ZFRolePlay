@@ -275,7 +275,7 @@ app.post("/api/chat", async (req, res) => {
 		history: history || ""
 	});
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  	const apiKey = process.env.API_KEY;
 	try {
 		const response = await fetch("https://llm-proxy.miracleplus.com/v1/chat/completions", {
 			method: "POST",
