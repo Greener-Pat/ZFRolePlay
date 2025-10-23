@@ -1,0 +1,218 @@
+.chat-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  background-color: #f0f2f5;
+  overflow: hidden;
+}
+
+.chat-sidebar {
+  width: 400px; /* 根据实际需求调整 */
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-right: 1px solid #ddd;
+
+  display: flex;
+  flex-direction: column;
+
+  /* 限制高度并允许滚动 */
+  max-height: 100vh; /* 页面高度 */
+  overflow-y: auto;
+}
+
+.chat-sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.character-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  object-fit: cover;
+}
+
+.character-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.character-info {
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+
+/* 右侧聊天区 */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* 聊天消息区 */
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-message {
+  max-width: 70%;
+  padding: 10px 15px;
+  border-radius: 20px;
+  word-wrap: break-word;
+}
+
+.user-message {
+  background-color: #dcf8c6;
+  align-self: flex-end;
+}
+
+.character-message {
+  background-color: #fff;
+  align-self: flex-start;
+  border: 1px solid #ddd;
+}
+
+/* 输入栏 */
+.chat-input-bar {
+  display: flex;
+  align-items: center; /* 垂直对齐 */
+  padding: 10px 20px;
+  border-top: 1px solid #ddd;
+  background-color: #fff;
+  gap: 10px;
+}
+
+.chat-input-bar input {
+  height: 42px;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+  margin-top: 5px;
+}
+
+.chat-input-bar button {
+  height: 42px;
+  width: 100px;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin-top: 5px;
+  border: none;
+  background-color: #1890ff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.score-btn {
+  flex: 1;
+  background: #fbc02d;
+  border: none;
+  border-radius: 4px !important;
+  padding: 8px 16px; /* 增加内边距，保证文字不会被挤 */
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+  transition: background 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+  line-height: 1 !important;
+  vertical-align: middle;  /* 避免 inline-flex 的微小对齐偏差 */
+  min-width: 100px;        /* 保证按钮最小宽度 */
+  box-sizing: border-box;
+  height: 40px !important;
+  margin-top: 10px !important;
+}
+
+.score-btn:hover {
+  background: #f9a825;
+  transform: translateY(-1px);
+}
+
+
+.chat-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.model-selector {
+  position: relative;
+}
+
+.model-selector-btn {
+  background: #939393; /* 深灰色背景 */
+  border: 1px solid #616161; /* 稍浅的边框 */
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: white; /* 白色文字 */
+  font-weight: 500;
+  transition: all 0.2s ease;
+  width: 160px;
+  height: 40px;
+  margin-top: 10px;
+}
+
+.model-selector-btn:hover {
+  background: #616161; /* 悬停时稍亮 */
+  border-color: #757575;
+}
+
+.dropdown-arrow {
+  font-size: 0.8em;
+}
+
+.model-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 10;
+  width: 160px;
+}
+
+.model-option {
+  padding: 8px 12px;
+  cursor: pointer;
+  width: 160px;
+}
+
+.model-option:hover {
+  background: #f5f5f5;
+}
+
+.model-option.selected {
+  background: #e0f0ff;
+  font-weight: bold;
+}

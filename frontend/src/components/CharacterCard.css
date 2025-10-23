@@ -1,0 +1,53 @@
+.character-card {
+  width: 150px;
+  margin: 10px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+
+.card-image {
+  position: relative;
+  width: 150px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-name {
+  margin-top: 8px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 鼠标悬浮效果 */
+.card-image:hover {
+  transform: scale(1.05);
+}
+
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(30, 30, 30, 0.8);
+  color: #fff;
+  padding: 10px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 14px;
+  max-height: 6.5em;
+}
+
+.card-image:hover .card-info {
+  opacity: 1;
+}

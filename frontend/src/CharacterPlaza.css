@@ -1,0 +1,38 @@
+.character-plaza {
+  display: flex;
+  flex-direction: column; /* 分类上下排列 */
+  gap: 40px; /* 分类之间间距 */
+  padding: 20px;
+}
+
+.character-category {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* 标题和卡片之间的间距 */
+}
+
+.category-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: #333;
+}
+
+.category-cards {
+  display: flex;
+  flex-wrap: wrap; /* 多行排列角色卡片 */
+  gap: 15px; /* 卡片之间间距 */
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* 每行自动排列多个 */
+  gap: 20px; /* 卡片间距 */
+  margin-bottom: 40px;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  margin: 20px 0 10px;
+  color: #333;
+}
