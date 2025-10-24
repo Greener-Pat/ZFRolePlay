@@ -11,31 +11,12 @@ const CreateCharacter = () => {
     world: "",
     personality: "",
     currentScene: "",
-    message_example: [], // 新增字段
-    messageInput: "", // 临时存放单条示例消息
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  // 添加 message_example
-  const handleAddMessageExample = () => {
-    if (form.messageInput.trim()) {
-      setForm({
-        ...form,
-        message_example: [...form.message_example, form.messageInput.trim()],
-        messageInput: "",
-      });
-    }
-  };
-
-  const handleRemoveMessageExample = (index) => {
-    const updated = [...form.message_example];
-    updated.splice(index, 1);
-    setForm({ ...form, message_example: updated });
   };
 
   const handleSubmit = async (e) => {
@@ -64,7 +45,6 @@ const CreateCharacter = () => {
           world: "",
           personality: "",
           currentScene: "",
-          message_example: [],
         });
       } else {
         alert(data.error || "创建失败，请重试。");
@@ -124,32 +104,6 @@ const CreateCharacter = () => {
         <div className="form-row">
           <label>当前场景：</label>
           <textarea name="currentScene" value={form.currentScene} onChange={handleChange} />
-        </div>
-
-        {/* message_example 输入 */}
-        <div className="form-row">
-          <label>示例对话：</label>
-          <div className="message-example-input">
-            <input
-              name="messageInput"
-              value={form.messageInput}
-              onChange={handleChange}
-              placeholder="输入示例对话后点击添加"
-            />
-            <button type="button" onClick={handleAddMessageExample}>
-              添加
-            </button>
-          </div>
-          <ul className="message-example-list">
-            {form.message_example.map((msg, idx) => (
-              <li key={idx}>
-                {msg}{" "}
-                <button type="button" onClick={() => handleRemoveMessageExample(idx)}>
-                  删除
-                </button>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <button type="submit" disabled={isSubmitting}>

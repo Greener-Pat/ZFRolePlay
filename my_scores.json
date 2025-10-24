@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "char_id": 3,
+    "hardScores": {
+      "角色准确性": 2,
+      "未知问题拒绝": 1,
+      "知识幻觉防控": 2,
+      "知识曝光度控制": 1,
+      "行为与话语一致性": 1
+    },
+    "softScores": {},
+    "extraScores": {},
+    "comments": {},
+    "messages": [
+      {
+        "text": "你好",
+        "sender": "user"
+      },
+      {
+        "text": "请求失败，请稍后再试",
+        "sender": "character"
+      }
+    ],
+    "submittedAt": "2025-10-24T00:40:51.000Z"
+  }
+]

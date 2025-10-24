@@ -1,0 +1,109 @@
+/* 遮罩层 */
+.api-settings-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* 半透明遮罩 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* 弹窗卡片 */
+.api-settings-card {
+  background-color: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 弹窗标题 */
+.api-settings-card h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 表单区域 */
+.api-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Label 样式 */
+.api-settings label {
+  font-weight: 600;
+  color: #333; /* 深色显示 */
+  margin-bottom: 5px;
+}
+
+/* 输入框样式 */
+.api-settings input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  color: #333; /* 输入文字颜色 */
+  background-color: #fff;
+  transition: border-color 0.2s;
+}
+
+.api-settings input::placeholder {
+  color: #999; /* 占位文字颜色 */
+}
+
+.api-settings input:focus {
+  border-color: #1890ff; /* 聚焦时高亮 */
+}
+
+/* 按钮区域 */
+.api-settings-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 保存按钮 */
+.save-btn {
+  background-color: #1890ff;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #096dd9;
+}
+
+/* 取消按钮 */
+.cancel-btn {
+  background-color: #f5f5f5;
+  color: #333;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.cancel-btn:hover {
+  background-color: #e6e6e6;
+}

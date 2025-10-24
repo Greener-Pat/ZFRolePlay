@@ -62,8 +62,7 @@ const ScoreSidebar = ({ visible, onClose, type, char_id, messages }) => {
       softScores,
       char_id,
       comments,
-      messages,
-      submittedAt: new Date().toISOString(),
+      messages
     };
 
     try {

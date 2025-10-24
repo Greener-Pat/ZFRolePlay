@@ -1,14 +1,16 @@
 import React, { useState } from "react";
+import ApiSettings from "../ApiSettings"; // 引入刚才写好的 API 设置组件
 import "./Sidebar.css";
 import websiteLogo from "../assets/tmp.avif";
 import userAvatar from "../assets/tmp.avif";
 
-const Sidebar = ({ page, setPage, onLogout }) => {
+const Sidebar = ({ page, setPage, onLogout, apiConfig, setApiConfig }) => {
 	const [showMenu, setShowMenu] = useState(false);
+	const [showApiSettings, setShowApiSettings] = useState(false); // 新增状态
 
 	const handleLogout = () => {
 		if (window.confirm("确定要退出登录吗？")) {
-			onLogout(); // 调用 App 的退出逻辑
+			onLogout();
 		}
 	};
 
@@ -26,7 +28,6 @@ const Sidebar = ({ page, setPage, onLogout }) => {
 	return (
 		<div className="sidebar">
 			<div className="sidebar-top-menu">
-				{/* 顶部网站图标 */}
 				<div className="sidebar-top">
 					<div className="logo-container">
 						<img src={websiteLogo} alt="网站图标" className="logo" />
@@ -34,7 +35,6 @@ const Sidebar = ({ page, setPage, onLogout }) => {
 					</div>
 				</div>
 
-				{/* 中间导航菜单 */}
 				<div className="sidebar-menu">
 					<div
 						className={`menu-item ${page === "plaza" ? "active" : ""}`}
@@ -42,18 +42,22 @@ const Sidebar = ({ page, setPage, onLogout }) => {
 					>
 						角色广场
 					</div>
-
-					{/* ✅ 新增"创建角色"选项 */}
 					<div
 						className={`menu-item ${page === "create" ? "active" : ""}`}
 						onClick={() => setPage("create")}
 					>
 						创建角色
 					</div>
+					{/* 新增 API 设置入口 */}
+					<div
+						className="menu-item"
+						onClick={() => setShowApiSettings(true)}
+					>
+						API 设置
+					</div>
 				</div>
 			</div>
 
-			{/* 底部用户信息 */}
 			<div className="sidebar-bottom">
 				<div className="user-section">
 					<img
@@ -62,19 +66,30 @@ const Sidebar = ({ page, setPage, onLogout }) => {
 						className="avatar"
 						onClick={() => setShowMenu(!showMenu)}
 					/>
-					<span className="username">
-						{user?.username || "未登录"}
-					</span>
+				<span className="username">{user?.username || "未登录"}</span>
 
-					{showMenu && (
-						<div className="user-menu">
-							<div className="menu-item" onClick={handleLogout}>
-								退出登录
-							</div>
+				{showMenu && (
+					<div className="user-menu">
+						<div className="menu-item" onClick={handleLogout}>
+							退出登录
 						</div>
-					)}
+					</div>
+				)}
 				</div>
 			</div>
+
+			{/* 渲染 API 设置弹窗 */}
+			{showApiSettings && (
+				<ApiSettings
+					apiConfig={apiConfig}          // 当前配置
+					onSave={(newConfig) => {       // 保存时更新父组件状态
+					setApiConfig(newConfig);
+					localStorage.setItem("userApi", JSON.stringify(newConfig));
+					setShowApiSettings(false);
+					}}
+					onClose={() => setShowApiSettings(false)}
+				/>
+			)}
 		</div>
 	);
 };
