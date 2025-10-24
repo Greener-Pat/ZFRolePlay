@@ -56,6 +56,7 @@ const ScoreSidebar = ({ visible, onClose, type, char_id, messages }) => {
   let currentSoftCriteria = [];
   let currentSoftInfo = {};
 
+  const baseUrl = import.meta.env.VITE_BASE_URL;
   const handleSubmit = async () => {
     const payload = {
       hardScores,
@@ -66,7 +67,7 @@ const ScoreSidebar = ({ visible, onClose, type, char_id, messages }) => {
     };
 
     try {
-      const res = await fetch("http://localhost:3001/api/submit-score", {
+      const res = await fetch(`${baseUrl}/api/submit-score`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

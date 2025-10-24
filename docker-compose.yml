@@ -9,8 +9,6 @@ services:
     volumes:
       - ./backend/db.sqlite:/app/db.sqlite
       - ./backend/characters.json:/app/characters.json:ro
-    environment:
-      - API_KEY=sk-Tz0DyzK_3UXcEV7L6yCg7A
 
   frontend:
     build: ./frontend

@@ -4,9 +4,10 @@ import "./CharacterPlaza.css";
 
 const CharacterPlaza = ({ onSelect }) => {
   const [characters, setCharacters] = useState([]);
-
+  const baseUrl = import.meta.env.VITE_BASE_URL;
   useEffect(() => {
-    fetch("http://localhost:3001/api/characters")
+    console.log(baseUrl)
+    fetch(`${baseUrl}/api/characters`)
       .then((res) => res.json())
       .then((data) => setCharacters(data))
       .catch((err) => console.error("加载角色失败:", err));

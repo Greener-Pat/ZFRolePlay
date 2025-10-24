@@ -66,8 +66,9 @@ const CharacterChat = ({ character }) => {
 		setInput("");
 		setLoading(true);
 
+    const baseUrl = import.meta.env.VITE_BASE_URL;
 		try {
-			const res = await fetch("http://localhost:3001/api/chat", {
+			const res = await fetch(`${baseUrl}/api/chat`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",

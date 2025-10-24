@@ -27,8 +27,9 @@ const CreateCharacter = () => {
     const submitData = { ...form };
     delete submitData.messageInput;
 
+    const baseUrl = import.meta.env.VITE_BASE_URL;
     try {
-      const res = await fetch("http://localhost:3001/api/characters/add", {
+      const res = await fetch(`${baseUrl}/api/characters/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(submitData),

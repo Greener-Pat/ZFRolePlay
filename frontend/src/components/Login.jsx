@@ -12,6 +12,7 @@ const Login = ({ onLoginSuccess }) => {
 	});
 	const { login } = useContext(UserContext);
 
+    const baseUrl = import.meta.env.VITE_BASE_URL;
 	// 统一处理输入
 	const handleChange = (e) => {
 		setForm({ ...form, [e.target.name]: e.target.value });
@@ -38,8 +39,8 @@ const Login = ({ onLoginSuccess }) => {
 		try {
 			const res = await fetch(
 				activeTab === "login"
-				? "http://localhost:3001/api/login"
-				: "http://localhost:3001/api/register",
+				? `${baseUrl}/api/login`
+				: `${baseUrl}/api/register`,
 				{
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
@@ -52,7 +53,7 @@ const Login = ({ onLoginSuccess }) => {
 			if (res.ok && !data.error) {
 				if (activeTab === "register") {
 					// 注册成功后，自动登录
-					const loginRes = await fetch("http://localhost:3001/api/login", {
+					const loginRes = await fetch(`${baseUrl}/api/login`, {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({ username, password }),
